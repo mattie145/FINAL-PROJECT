@@ -1,0 +1,11 @@
+extends layout
+
+block content
+  .paywall-box
+    h1 ⭐ Premium Content
+    p Quiz 2 is available to premium members only.
+    p To unlock premium access, register a new account with the premium code.
+    .paywall-actions
+      a.btn.btn-premium(href="/auth/register") Register with Premium Code
+      a.btn(href="/auth/login") Log In
+      a.btn(href="/quiz1") Try Quiz 1 (Free)

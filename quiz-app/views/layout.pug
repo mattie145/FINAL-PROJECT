@@ -1,0 +1,29 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title Quiz App
+    link(rel="stylesheet" href="/css/style.css")
+  body
+    nav.navbar
+      a.nav-brand(href="/") 🧠 QuizApp
+      ul.nav-links
+        li: a(href="/") Home
+        li: a(href="/quiz1") Quiz 1
+        li: a(href="/quiz2") Quiz 2 ⭐
+        li: a(href="/resources") Resources
+        if sessionUser
+          li: span.nav-user Hello, #{sessionUser.username}
+            if sessionUser.isPremium
+              span.badge  Premium
+          li: a(href="/auth/logout") Logout
+        else
+          li: a(href="/auth/login") Login
+          li: a(href="/auth/register") Register
+
+    main.container
+      block content
+
+    footer.footer
+      p Quiz App — Built with Express, Sequelize &amp; Pug

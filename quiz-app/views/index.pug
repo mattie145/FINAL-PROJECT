@@ -1,0 +1,19 @@
+extends layout
+
+block content
+  .hero
+    h1 Welcome to QuizApp
+    p Test your knowledge of Sequelize, Sessions, and Express!
+
+  .card-grid
+    .card
+      h2 📝 Quiz 1
+      p Free for everyone. Test the basics of ORM and sessions.
+      a.btn(href="/quiz1") Start Quiz 1
+    .card
+      h2 ⭐ Quiz 2
+      p Premium content. Register with a premium code to unlock.
+      a.btn.btn-premium(href="/quiz2") Start Quiz 2
+
+  if visitCount
+    p.visit-counter 👁 You have visited this page #{visitCount} time(s).

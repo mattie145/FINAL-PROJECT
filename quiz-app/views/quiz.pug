@@ -1,0 +1,38 @@
+extends layout
+
+block content
+  h1= title
+
+  if result
+    .result-box
+      h2
+        if result.score === result.total
+          | 🏆 Perfect Score!
+        else if result.score >= result.total / 2
+          | ✅ Good Job!
+        else
+          | 📚 Keep Studying!
+      p You scored #{result.score} out of #{result.total}.
+
+    h3 Review Your Answers
+    each q, i in questions
+      .question-review
+        p.question-text #{i + 1}. #{q.text}
+        each opt, j in q.options
+          - const chosen = parseInt(result.answers[`q${q.id}`]) === j
+          - const correct = j === q.answer
+          p.option(class=correct ? 'correct' : chosen ? 'wrong' : '')
+            | #{correct ? '✓' : chosen ? '✗' : '○'} #{opt}
+    a.btn(href=`/quiz${quizNumber}`) Retake Quiz
+    a.btn(href="/") Home
+
+  else
+    form(action=`/quiz${quizNumber}` method="POST")
+      each q, i in questions
+        .question
+          p.question-text #{i + 1}. #{q.text}
+          each opt, j in q.options
+            label.option
+              input(type="radio" name=`q${q.id}` value=`${j}` required)
+              |  #{opt}
+      button.btn(type="submit") Submit Quiz

@@ -1,0 +1,18 @@
+extends layout
+
+block content
+  .auth-box
+    h1 Register
+    if errors && errors.length
+      ul.errors
+        each err in errors
+          li= err
+    form(action="/auth/register" method="POST")
+      label(for="username") Username
+      input#username(type="text" name="username" required autofocus)
+      label(for="password") Password
+      input#password(type="password" name="password" required)
+      label(for="premiumCode") Premium Code (optional)
+      input#premiumCode(type="text" name="premiumCode" placeholder="Enter code for premium access")
+      button.btn(type="submit") Create Account
+    p Already have an account? #[a(href="/auth/login") Log In]
